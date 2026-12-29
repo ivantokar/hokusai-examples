@@ -30,6 +30,8 @@ Both can run together; they publish different ports. The first build compiles li
 
 ```sh
 brew install vips cairo pango pkg-config
+# Homebrew's libvips needs libarchive, which is keg-only: let pkg-config find it
+export PKG_CONFIG_PATH="$(brew --prefix libarchive)/lib/pkgconfig:$PKG_CONFIG_PATH"
 cd vapor-server && swift run App          # http://127.0.0.1:8081
 cd hummingbird-server && swift run App    # http://127.0.0.1:8082
 ```
@@ -44,6 +46,8 @@ A native SwiftUI app that runs Hokusai locally through the public API: offline, 
 
 ```sh
 brew install vips cairo pango pkg-config
+# Homebrew's libvips needs libarchive, which is keg-only: let pkg-config find it
+export PKG_CONFIG_PATH="$(brew --prefix libarchive)/lib/pkgconfig:$PKG_CONFIG_PATH"
 cd macos && swift run MacPlayground      # or open macos/Package.swift in Xcode and run the MacPlayground scheme
 ```
 
